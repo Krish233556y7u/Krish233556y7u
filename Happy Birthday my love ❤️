@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Caveat:wght@400;600&family=Pacifico&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #f4a7b9;
+    --deep-pink: #e8768f;
+    --cream: #fdf6ec;
+    --gold: #e8c96d;
+    --light-gold: #f5e6a3;
+    --lavender: #d4b8e0;
+    --soft-purple: #c9a8d8;
+    --peach: #f7cba8;
+    --warm-white: #fefaf5;
+    --shadow: rgba(180,120,140,0.18);
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #f9e8ef;
+    font-family: 'Kalam', cursive;
+  }
+
+  /* ── Floating Hearts ── */
+  #hearts-bg {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    overflow: hidden;
+  }
+  .fh {
+    position: absolute;
+    bottom: -60px;
+    font-size: 1.4rem;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    user-select: none;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) scale(0.8) rotate(-10deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(-110vh) scale(1.1) rotate(15deg); opacity: 0; }
+  }
+
+  /* ── Scene Wrapper ── */
+  #scene {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 1;
+    perspective: 1400px;
+  }
+
+  /* ── Card Shell ── */
+  #card {
+    width: min(420px, 94vw);
+    height: min(580px, 88vh);
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  /* ── Page Base ── */
+  .page {
+    position: absolute; inset: 0;
+    border-radius: 18px;
+    padding: 32px 28px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    backface-visibility: hidden;
+    transition: opacity 0.15s;
+    overflow: hidden;
+    box-shadow:
+      0 8px 40px rgba(180,100,130,0.22),
+      0 2px 8px rgba(180,100,130,0.12),
+      inset 0 0 60px rgba(255,240,248,0.4);
+  }
+  .page::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* paper fold shadow on left edge */
+  .page::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0; width: 18px;
+    background: linear-gradient(to right, rgba(180,120,140,0.10), transparent);
+    border-radius: 18px 0 0 18px;
+    pointer-events: none;
+    z-index: 11;
+  }
+
+  /* ── PAGE VISIBILITY ── */
+  .page { opacity: 0; pointer-events: none; }
+  .page.active { opacity: 1; pointer-events: all; }
+
+  /* ── Washi tape ── */
+  .tape {
+    position: absolute;
+    width: 80px; height: 24px;
+    border-radius: 3px;
+    opacity: 0.82;
+    transform: rotate(-8deg);
+    z-index: 12;
+  }
+  .tape-pink { background: repeating-linear-gradient(90deg, #f4a7b9 0 8px, #fad4de 8px 16px); }
+  .tape-gold  { background: repeating-linear-gradient(90deg, #e8c96d 0 8px, #f5e6a3 8px 16px); }
+  .tape-lav   { background: repeating-linear-gradient(90deg, #c9a8d8 0 8px, #e4d0f0 8px 16px); }
+
+  /* ══════════════════════════════
+     PAGE 1 — COVER
+  ══════════════════════════════ */
+  #page1 {
+    background:
+      radial-gradient(ellipse at 30% 20%, #fde8f0 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 80%, #f0e0f8 0%, transparent 50%),
+      linear-gradient(160deg, #fdf0f5 0%, #fef6ec 60%, #f7eef9 100%);
+  }
+
+  #cover-ribbon {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 60px; z-index: 13;
+  }
+  #cover-ribbon svg { width: 100%; }
+
+  .cover-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    color: #c45a7a;
+    text-align: center;
+    line-height: 1.35;
+    text-shadow: 2px 3px 0px rgba(220,140,160,0.25), 0 0 20px rgba(240,160,180,0.3);
+    margin-top: 24px;
+    position: relative; z-index: 5;
+  }
+
+  .cover-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    color: #b06080;
+    margin-top: 10px;
+    text-align: center;
+    opacity: 0.9;
+    position: relative; z-index: 5;
+  }
+
+  /* big heart SVG */
+  #big-heart {
+    width: clamp(100px, 38vw, 150px);
+    margin: 18px 0 10px;
+    position: relative; z-index: 5;
+    animation: heartbeat 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 4px 16px rgba(220,100,140,0.35));
+  }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.12); }
+    28%      { transform: scale(1.06); }
+    42%      { transform: scale(1.13); }
+  }
+
+  /* doodle stars */
+  .doodle-star {
+    position: absolute; font-size: 1.1rem;
+    animation: twinkle 2.5s ease-in-out infinite;
+    z-index: 6;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    50%      { opacity: 0.4; transform: scale(0.7) rotate(20deg); }
+  }
+
+  #open-btn {
+    margin-top: 22px;
+    padding: 12px 34px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.25rem;
+    color: #fff;
+    background: linear-gradient(135deg, #e8768f, #c45a7a);
+    border: none; border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(200,90,120,0.35), 0 2px 4px rgba(200,90,120,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; z-index: 14;
+    letter-spacing: 0.5px;
+  }
+  #open-btn:hover { transform: scale(1.06); box-shadow: 0 6px 24px rgba(200,90,120,0.45); }
+  #open-btn:active { transform: scale(0.97); }
+
+  /* ══════════════════════════════
+     PAGE 2 — CAKE
+  ══════════════════════════════ */
+  #page2 {
+    background:
+      radial-gradient(ellipse at 60% 10%, #fff8e8 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 90%, #fde0ee 0%, transparent 55%),
+      linear-gradient(170deg, #fefaf0 0%, #fdf4f9 100%);
+    padding-bottom: 70px;
+  }
+
+  .cake-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    color: #b06080;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative; z-index: 5;
+  }
+
+  #cake-wrap {
+    position: relative; z-index: 5;
+    display: flex; flex-direction: column; align-items: center;
+    cursor: pointer;
+  }
+
+  /* SVG Cake */
+  #cake-svg { width: clamp(160px, 45vw, 200px); filter: drop-shadow(0 6px 18px rgba(200,140,100,0.28)); }
+
+  .candle-flame {
+    animation: flicker 0.55s ease-in-out infinite alternate;
+    transform-origin: center bottom;
+    transform-box: fill-box;
+  }
+  @keyframes flicker {
+    from { transform: scaleY(1) scaleX(1) rotate(-4deg); opacity: 1; }
+    to   { transform: scaleY(0.82) scaleX(1.15) rotate(4deg); opacity: 0.88; }
+  }
+  .flame-gone { display: none; }
+
+  #cake-cut-line {
+    position: absolute;
+    width: 0; height: 0;
+    top: 50%; left: 50%;
+    border: none;
+    opacity: 0;
+    transition: none;
+  }
+  #cake-cut-line.cutting {
+    animation: cutSlice 0.7s ease forwards;
+  }
+  @keyframes cutSlice {
+    0%   { opacity: 0; }
+    30%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  #cake-hint {
+    font-family: 'Kalam', cursive;
+    font-size: 0.88rem;
+    color: #c07090;
+    margin-top: 10px;
+    opacity: 0.8;
+    transition: opacity 0.4s;
+  }
+
+  #wish-msg {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+    color: #a05070;
+    text-align: center;
+    margin-top: 14px;
+    line-height: 1.6;
+    max-width: 320px;
+    opacity: 0;
+    transition: opacity 0.8s 0.4s;
+    position: relative; z-index: 5;
+  }
+  #wish-msg.show { opacity: 1; }
+
+  /* confetti burst */
+  .confetto {
+    position: absolute;
+    width: 7px; height: 10px;
+    border-radius: 2px;
+    pointer-events: none;
+    animation: confettiFall 1.4s ease forwards;
+    z-index: 20;
+  }
+  @keyframes confettiFall {
+    0%   { transform: translate(0,0) rotate(0deg); opacity: 1; }
+    100% { transform: translate(var(--cx), var(--cy)) rotate(var(--cr)); opacity: 0; }
+  }
+
+  /* ══════════════════════════════
+     PAGE 3 — ROMANTIC MESSAGE
+  ══════════════════════════════ */
+  #page3 {
+    background:
+      radial-gradient(ellipse at 70% 15%, #f8e8f8 0%, transparent 50%),
+      radial-gradient(ellipse at 20% 85%, #fde8f0 0%, transparent 55%),
+      linear-gradient(155deg, #fdf4fb 0%, #fef8f2 100%);
+    justify-content: flex-start;
+    padding-top: 36px;
+    padding-bottom: 0;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .page3-heading {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+    color: #c45a7a;
+    text-align: center;
+    margin-bottom: 18px;
+    position: relative; z-index: 5;
+    text-shadow: 1px 2px 0 rgba(220,140,160,0.2);
+  }
+
+  .romantic-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1rem, 3vw, 1.22rem);
+    color: #7a3a55;
+    text-align: center;
+    line-height: 1.95;
+    max-width: 340px;
+    position: relative; z-index: 5;
+    padding: 20px 18px;
+    background: rgba(255,245,250,0.75);
+    border-radius: 14px;
+    border: 1.5px dashed rgba(220,150,180,0.45);
+    box-shadow: 0 2px 16px rgba(220,150,180,0.12), inset 0 0 20px rgba(255,235,245,0.5);
+  }
+
+  /* pressed flower decoration */
+  .flower-deco {
+    position: absolute;
+    font-size: 1.6rem;
+    opacity: 0.55;
+    z-index: 6;
+    filter: saturate(0.8) brightness(1.1);
+  }
+
+  /* heart divider */
+  .heart-divider {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--pink); font-size: 1rem;
+    margin: 14px 0;
+    position: relative; z-index: 5;
+  }
+  .heart-divider::before, .heart-divider::after {
+    content: '';
+    flex: 1; height: 1.5px;
+    background: linear-gradient(to right, transparent, #f4a7b9, transparent);
+    max-width: 80px;
+  }
+
+  /* ══════════════════════════════
+     PAGE 4 — EMOTIONAL WISH
+  ══════════════════════════════ */
+  #page4 {
+    background:
+      radial-gradient(ellipse at 30% 30%, #fff0f8 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 80%, #f0e8fc 0%, transparent 50%),
+      linear-gradient(160deg, #fef8fc 0%, #fdf6f0 100%);
+    justify-content: flex-start;
+    padding-top: 28px;
+    padding-bottom: 0;
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .wish-heading {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(1.1rem, 3.5vw, 1.45rem);
+    color: #9b4a7a;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative; z-index: 5;
+  }
+
+  .wish-letter {
+    font-family: 'Kalam', cursive;
+    font-size: clamp(0.87rem, 2.5vw, 1.02rem);
+    color: #6a3050;
+    line-height: 1.9;
+    max-width: 345px;
+    position: relative; z-index: 5;
+    padding: 18px 20px;
+    background: rgba(255,250,255,0.78);
+    border-radius: 12px;
+    border: 1.5px solid rgba(200,140,180,0.3);
+    box-shadow:
+      0 3px 18px rgba(180,100,150,0.1),
+      inset 0 0 30px rgba(255,240,255,0.4);
+  }
+  .wish-letter p { margin-bottom: 12px; }
+  .wish-letter .sign {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.15rem;
+    color: #c45a7a;
+    text-align: right;
+    margin-top: 8px;
+  }
+
+  .stamp {
+    position: absolute;
+    bottom: 22px; right: 22px;
+    width: 54px; height: 54px;
+    border: 2.5px solid rgba(200,130,160,0.55);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem;
+    color: rgba(200,100,140,0.6);
+    transform: rotate(8deg);
+    background: rgba(255,245,252,0.6);
+    z-index: 13;
+  }
+
+  /* ── NAV BUTTONS ── */
+  .nav-row {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 62px;
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    z-index: 16;
+    background: linear-gradient(to top, rgba(253,246,252,0.97) 65%, transparent);
+    border-radius: 0 0 18px 18px;
+    pointer-events: all;
+  }
+
+  .nav-btn {
+    padding: 8px 22px;
+    font-family: 'Kalam', cursive;
+    font-size: 0.95rem;
+    border: none; border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    letter-spacing: 0.3px;
+  }
+  .nav-btn.prev {
+    background: linear-gradient(135deg, #e4d0f0, #c9a8d8);
+    color: #5a3070;
+    box-shadow: 0 3px 12px rgba(180,140,220,0.3);
+  }
+  .nav-btn.next {
+    background: linear-gradient(135deg, #f4a7b9, #e8768f);
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(220,100,140,0.35);
+  }
+  .nav-btn:hover { transform: scale(1.07); }
+  .nav-btn:active { transform: scale(0.96); }
+
+  /* page indicator dots */
+  #dots {
+    position: fixed;
+    bottom: 18px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 8px; z-index: 20;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(220,150,180,0.35);
+    transition: background 0.3s, transform 0.3s;
+  }
+  .dot.on {
+    background: #e8768f;
+    transform: scale(1.3);
+  }
+
+  /* ── PAGE FLIP TRANSITION ── */
+  #card { transition: none; }
+
+  /* flip out (current page leaving) */
+  @keyframes flipOut {
+    0%   { transform: rotateY(0deg); opacity: 1; }
+    50%  { transform: rotateY(-90deg); opacity: 0.3; }
+    100% { transform: rotateY(-90deg); opacity: 0; }
+  }
+  @keyframes flipIn {
+    0%   { transform: rotateY(90deg); opacity: 0; }
+    50%  { transform: rotateY(90deg); opacity: 0.3; }
+    100% { transform: rotateY(0deg); opacity: 1; }
+  }
+  .flip-out { animation: flipOut 0.38s ease forwards; }
+  .flip-in  { animation: flipIn  0.38s ease 0.28s forwards; opacity: 0; }
+
+  /* ── SPARKLE ── */
+  .sparkle {
+    position: absolute; pointer-events: none; font-size: 1rem; z-index: 25;
+    animation: sparkleAnim 1s ease forwards;
+  }
+  @keyframes sparkleAnim {
+    0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+    60%  { transform: scale(1.4) rotate(45deg); opacity: 1; }
+    100% { transform: scale(0.5) rotate(90deg); opacity: 0; }
+  }
+
+  /* scrollbar for page 4 */
+  #page4::-webkit-scrollbar { width: 5px; }
+  #page4::-webkit-scrollbar-track { background: transparent; }
+  #page4::-webkit-scrollbar-thumb { background: rgba(220,150,180,0.4); border-radius: 10px; }
+
+  /* ── Scrollable inner area for pages 3 & 4 ── */
+  .page-scroll {
+    flex: 1;
+    min-height: 0;          /* ← KEY: lets flex child actually shrink & scroll */
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 4px 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .page-scroll::-webkit-scrollbar { width: 4px; }
+  .page-scroll::-webkit-scrollbar-track { background: transparent; }
+  .page-scroll::-webkit-scrollbar-thumb { background: rgba(220,150,180,0.35); border-radius: 10px; }
+
+  /* nav-row pinned at the bottom as a normal flex child (pages 3 & 4) */
+  #page3 .nav-row,
+  #page4 .nav-row {
+    position: relative;
+    bottom: auto; left: auto; right: auto;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: 0;
+    height: 58px;
+    background: linear-gradient(to top, rgba(253,246,252,0.98) 70%, transparent);
+    border-radius: 0 0 18px 18px;
+  }
+
+  @media (max-height: 620px) {
+    #card { height: 95vh; }
+    .page { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts layer -->
+<div id="hearts-bg"></div>
+
+<div id="scene">
+  <div id="card">
+
+    <!-- ══ PAGE 1: COVER ══ -->
+    <div class="page active" id="page1">
+      <!-- washi tapes -->
+      <div class="tape tape-gold" style="top:-8px;left:30px;transform:rotate(-7deg)"></div>
+      <div class="tape tape-pink" style="top:-8px;right:40px;transform:rotate(6deg)"></div>
+
+      <!-- ribbon top -->
+      <div id="cover-ribbon">
+        <svg viewBox="0 0 60 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 38 L5 8 Q30 20 55 8 Z" fill="#f4a7b9" opacity="0.85"/>
+          <path d="M30 38 L5 8 Q30 20 55 8 Z" fill="none" stroke="#e8768f" stroke-width="1" opacity="0.6"/>
+          <circle cx="30" cy="20" r="7" fill="#fde8f0" stroke="#e8768f" stroke-width="1.5"/>
+          <circle cx="30" cy="20" r="3" fill="#e8768f"/>
+        </svg>
+      </div>
+
+      <!-- doodle stars -->
+      <span class="doodle-star" style="top:70px;left:22px;animation-delay:0s">✦</span>
+      <span class="doodle-star" style="top:55px;right:25px;animation-delay:0.7s;font-size:0.8rem">★</span>
+      <span class="doodle-star" style="bottom:130px;left:18px;animation-delay:1.2s;font-size:0.7rem;color:#d4b8e0">✧</span>
+      <span class="doodle-star" style="bottom:110px;right:20px;animation-delay:0.4s;font-size:0.9rem;color:#e8c96d">✦</span>
+      <span class="doodle-star" style="top:170px;left:30px;animation-delay:0.9s;font-size:0.7rem">❋</span>
+      <span class="doodle-star" style="top:200px;right:28px;animation-delay:1.5s;font-size:0.65rem;color:#c9a8d8">✿</span>
+
+      <!-- small floating hearts -->
+      <span style="position:absolute;top:90px;left:40px;font-size:0.8rem;opacity:0.55;color:#f4a7b9;animation:twinkle 2s infinite;z-index:6">♡</span>
+      <span style="position:absolute;top:130px;right:38px;font-size:0.7rem;opacity:0.5;color:#c9a8d8;animation:twinkle 3s 0.5s infinite;z-index:6">♡</span>
+      <span style="position:absolute;bottom:160px;left:45px;font-size:0.75rem;opacity:0.45;color:#e8c96d;animation:twinkle 2.5s 1s infinite;z-index:6">♡</span>
+
+      <!-- big heart -->
+      <svg id="big-heart" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hg" cx="40%" cy="35%">
+            <stop offset="0%" stop-color="#fde8f0"/>
+            <stop offset="50%" stop-color="#f4a7b9"/>
+            <stop offset="100%" stop-color="#e8768f"/>
+          </radialGradient>
+          <radialGradient id="hg2" cx="60%" cy="70%">
+            <stop offset="0%" stop-color="#c45a7a" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#c45a7a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path d="M50 82 C50 82 10 56 10 30 C10 16 22 8 35 12 C42 14 47 20 50 26 C53 20 58 14 65 12 C78 8 90 16 90 30 C90 56 50 82 50 82Z" fill="url(#hg)"/>
+        <path d="M50 82 C50 82 10 56 10 30 C10 16 22 8 35 12 C42 14 47 20 50 26 C53 20 58 14 65 12 C78 8 90 16 90 30 C90 56 50 82 50 82Z" fill="url(#hg2)"/>
+        <!-- shine -->
+        <ellipse cx="35" cy="30" rx="8" ry="5" fill="white" opacity="0.35" transform="rotate(-15 35 30)"/>
+        <!-- small inner hearts -->
+        <text x="38" y="52" font-size="14" fill="rgba(255,255,255,0.5)" font-family="serif">♡</text>
+      </svg>
+
+      <div class="cover-title">Happy Birthday<br>Sweta ❤️</div>
+
+      <button id="open-btn" onclick="goToPage(2)">Open Card 💌</button>
+
+      <div class="nav-row" style="bottom:8px"><!-- spacer --></div>
+    </div>
+
+    <!-- ══ PAGE 2: CAKE ══ -->
+    <div class="page" id="page2">
+      <div class="tape tape-lav" style="top:-8px;left:50%;transform:translateX(-50%) rotate(-2deg)"></div>
+
+      <span class="doodle-star" style="top:50px;left:20px;animation-delay:0.3s;color:#e8c96d">✦</span>
+      <span class="doodle-star" style="top:60px;right:22px;animation-delay:1s;font-size:0.8rem">✧</span>
+      <span class="doodle-star" style="bottom:90px;left:16px;animation-delay:0.6s;font-size:0.7rem;color:#c9a8d8">★</span>
+
+      <div class="cake-title">Make a Wish, My Love 🎂</div>
+
+      <div id="cake-wrap" onclick="cutCake()">
+        <svg id="cake-svg" viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- flame glow filter -->
+            <filter id="flameGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="Source
